@@ -9,7 +9,9 @@ return {
 	"akinsho/bufferline.nvim",
 	event = "VeryLazy",
 	dependencies = { "nvim-tree/nvim-web-devicons" },
-	opts = {
+	opts = function()
+		return {
+		highlights = require("catppuccin.special.bufferline").get_theme(),
 		options = {
 			diagnostics = "nvim_lsp",
 			diagnostics_indicator = function(_, _, diagnostics)
@@ -31,9 +33,12 @@ return {
 			},
 			show_buffer_close_icons = false,
 			separator_style = "thin",
+			indicator = { style = "underline" },
+			hover = { enabled = true, delay = 120, reveal = { "close" } },
 			always_show_bufferline = false,
 		},
-	},
+		}
+	end,
 	keys = {
 		{ "<leader>bo", "<Cmd>BufferLineCloseOthers<CR>", desc = "Close other buffers" },
 		{ "<leader>bP", "<Cmd>BufferLineTogglePin<CR>", desc = "Toggle pin buffer" },

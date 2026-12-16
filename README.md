@@ -6,13 +6,22 @@ A fast, modular Neovim configuration built on `lazy.nvim`.
 
 <samp>
 
-**~31 ms startup** &nbsp;·&nbsp; **42 plugins** &nbsp;·&nbsp; **13 language servers** &nbsp;·&nbsp; **Neovim 0.11+**
+**~31 ms startup** &nbsp;·&nbsp; **44 plugins** &nbsp;·&nbsp; **13 language servers** &nbsp;·&nbsp; **Neovim 0.11+**
 
 </samp>
 
 </div>
 
-<img width="1907" height="1027" alt="LSUDOKO_nvim" src="https://github.com/user-attachments/assets/5648804e-6383-4cc3-99b5-cb985ed92cf7" />
+<img src="assets/nvim-dashboard.jpg" width="100%" alt="Dashboard"/>
+
+| Editing with the file tree | Centred command line (noice) |
+|:---:|:---:|
+| <img src="assets/nvim-code.jpg" width="100%"/> | <img src="assets/nvim-cmdline.jpg" width="100%"/> |
+
+**Look:** catppuccin mocha, fully transparent so the terminal blur shows through · snacks.nvim
+dashboard with a Gengar colorscript · noice.nvim floating command line · rounded "bubble"
+statusline · rainbow brackets · animated indent guides · smooth scrolling · floating file name
+per window (incline).
 
 ---
 
@@ -272,10 +281,13 @@ To turn it off:
 <summary><b>Syntax & UI</b></summary>
 
 - [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) — parsing, folds, text objects
-- [nightfox.nvim](https://github.com/EdenEast/nightfox.nvim) — the `duskfox` colourscheme
+- [catppuccin](https://github.com/catppuccin/nvim) — the `mocha` colourscheme (old `duskfox` still installed)
 - [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) — statusline
 - [bufferline.nvim](https://github.com/akinsho/bufferline.nvim) — buffer tabs
-- [alpha-nvim](https://github.com/goolord/alpha-nvim) — start screen
+- [snacks.nvim](https://github.com/folke/snacks.nvim) — dashboard, notifications, indent guides, smooth scroll, input
+- [noice.nvim](https://github.com/folke/noice.nvim) — floating command line and messages
+- [rainbow-delimiters.nvim](https://gitlab.com/HiPhish/rainbow-delimiters.nvim) — rainbow brackets
+- [incline.nvim](https://github.com/b0o/incline.nvim) — floating file name per window
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) — git decorations
 - [mini.nvim](https://github.com/echasnovski/mini.nvim) — text objects, surround, comments, pairs
 
@@ -292,7 +304,11 @@ right place to sit until `main` settles; migrating means rewriting
 servers resolve without depending on your shell profile.
 
 **The theme is transparent by default.** To use a solid background, set
-`transparent = false` in `lua/plugins/theme.lua` and remove `nvim-transparent`.
+`transparent_background = false` in `lua/plugins/theme.lua`. `:colorscheme duskfox` brings back
+the previous look.
+
+**The dashboard art needs `pokemon-colorscripts`.** Without it the right pane just skips the
+picture.
 
 ## Licence
 
