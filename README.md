@@ -1,78 +1,153 @@
 <div align="center">
 
+<img src="assets/dashboard.jpg" width="100%" alt="LSUDOKO_nvim dashboard"/>
+
 # LSUDOKO_nvim
 
-A fast, modular Neovim configuration built on `lazy.nvim`.
+**A fast, good-looking Neovim config for full-stack and Web3 work.**
+Transparent catppuccin, a snacks dashboard, a floating command line and 13 language servers, all lazy-loaded.
 
-<samp>
+<p>
+  <a href="https://neovim.io"><img src="https://img.shields.io/badge/Neovim-0.11%2B-57A143?style=for-the-badge&logo=neovim&logoColor=white" alt="Neovim 0.11+"/></a>
+  <a href="https://github.com/folke/lazy.nvim"><img src="https://img.shields.io/badge/lazy.nvim-44%20plugins-cba6f7?style=for-the-badge&logo=lua&logoColor=white" alt="44 plugins"/></a>
+  <a href="https://github.com/catppuccin/nvim"><img src="https://img.shields.io/badge/theme-catppuccin%20mocha-f5c2e7?style=for-the-badge" alt="catppuccin"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/LSUDOKO/LSUDOKO_nvim?style=for-the-badge&color=89b4fa" alt="MIT"/></a>
+  <a href="https://github.com/LSUDOKO/LSUDOKO_nvim/stargazers"><img src="https://img.shields.io/github/stars/LSUDOKO/LSUDOKO_nvim?style=for-the-badge&color=f9e2af" alt="stars"/></a>
+</p>
 
-**~31 ms startup** &nbsp;·&nbsp; **44 plugins** &nbsp;·&nbsp; **13 language servers** &nbsp;·&nbsp; **Neovim 0.11+**
+<samp>~70 ms startup · 44 plugins · 13 language servers · one file per plugin</samp>
 
-</samp>
+[Install](#install) · [Gallery](#gallery) · [Features](#features) · [Get the look](#get-the-look) · [Keymaps](#keymaps) · [Plugins](#plugins)
 
 </div>
 
-<img src="assets/nvim-dashboard.jpg" width="100%" alt="Dashboard"/>
-
-| Editing with the file tree | Centred command line (noice) |
-|:---:|:---:|
-| <img src="assets/nvim-code.jpg" width="100%"/> | <img src="assets/nvim-cmdline.jpg" width="100%"/> |
-
-**Look:** catppuccin mocha, fully transparent so the terminal blur shows through · snacks.nvim
-dashboard with a Gengar colorscript · noice.nvim floating command line · rounded "bubble"
-statusline · rainbow brackets · animated indent guides · smooth scrolling · floating file name
-per window (incline).
-
 ---
 
-## Overview
+## Install
 
-This configuration is written in Lua and organised so that every concern lives in exactly one
-place. Plugins are lazy-loaded on events, commands or keys, so the editor is usable in about
-30 ms regardless of how much is installed.
+**One line** (backs up your current config first, never deletes it):
 
-It uses the modern `vim.lsp.config` / `vim.lsp.enable` API introduced in Neovim 0.11, rather
-than the older `lspconfig` setup calls.
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/LSUDOKO/LSUDOKO_nvim/main/install.sh)
+```
 
-## Requirements
-
-| Requirement | Why |
-| :--- | :--- |
-| Neovim **0.11+** | Uses `vim.lsp.config`, `vim.lsp.enable` and `vim.diagnostic.jump` |
-| `git` | Bootstraps `lazy.nvim` and powers `gitsigns` |
-| A **Nerd Font** | Statusline, file tree and diagnostic glyphs |
-| `ripgrep` | Backs `:grep` and `fzf-lua` live grep |
-| `fd` | File discovery for `fzf-lua` |
-| `bat` *(optional)* | Syntax-highlighted previews in `fzf-lua` |
-| A C compiler | Builds the treesitter parsers |
-
-## Installation
-
-> [!WARNING]
-> This replaces any existing Neovim configuration. Back up `~/.config/nvim` first.
+**Or by hand:**
 
 ```bash
 # Back up an existing config, if you have one
 mv ~/.config/nvim ~/.config/nvim.bak
 mv ~/.local/share/nvim ~/.local/share/nvim.bak
 
-# Install
 git clone https://github.com/LSUDOKO/LSUDOKO_nvim.git ~/.config/nvim
 nvim
 ```
 
-On first launch `lazy.nvim` bootstraps itself and installs everything. Then install the
-language servers and formatters:
+On first start `lazy.nvim` installs every plugin at the exact commit in `lazy-lock.json`. Then get
+the language servers, linters and formatters:
 
 ```vim
 :MasonToolsInstall
-```
-
-Check that everything is wired up correctly:
-
-```vim
 :checkhealth
 ```
+
+**Try it without touching your own config:**
+
+```bash
+git clone https://github.com/LSUDOKO/LSUDOKO_nvim.git ~/.config/lsudoko-nvim
+NVIM_APPNAME=lsudoko-nvim nvim
+```
+
+### Requirements
+
+| Need | Why |
+| :--- | :--- |
+| Neovim **0.11+** | Uses `vim.lsp.config`, `vim.lsp.enable` and `vim.diagnostic.jump` |
+| `git` | Installs plugins, powers gitsigns |
+| A **Nerd Font** (e.g. JetBrainsMono Nerd Font) | Icons in the dashboard, statusline and file tree |
+| `ripgrep`, `fd` | Live grep and file search |
+| A C compiler, `make` | Builds treesitter parsers and LuaSnip |
+| `bat` *(optional)* | Syntax-highlighted previews (falls back to a built-in previewer) |
+| `pokemon-colorscripts` *(optional)* | The Gengar on the dashboard (skipped if missing) |
+
+```bash
+# Arch
+sudo pacman -S neovim git ripgrep fd bat make gcc ttf-jetbrains-mono-nerd
+yay -S pokemon-colorscripts-git
+# macOS
+brew install neovim git ripgrep fd bat font-jetbrains-mono-nerd-font
+# Ubuntu / Debian (use the Neovim AppImage or PPA for 0.11+)
+sudo apt install git ripgrep fd-find bat build-essential
+```
+
+## Gallery
+
+<table>
+  <tr>
+    <td align="center"><b>Editing with the file tree</b><br/><img src="assets/editor.jpg" width="100%"/></td>
+    <td align="center"><b>Fuzzy finder with preview</b><br/><img src="assets/finder.jpg" width="100%"/></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Floating command line</b><br/><img src="assets/cmdline.jpg" width="100%"/></td>
+    <td align="center"><b>Which-key: every mapping one keypress away</b><br/><img src="assets/whichkey.jpg" width="100%"/></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><b>lazy.nvim: 44 plugins, most loaded only when needed</b><br/><img src="assets/lazy.jpg" width="70%"/></td>
+  </tr>
+</table>
+
+## Features
+
+- **Transparent catppuccin mocha.** Every window, float and the tree are see-through, so your terminal blur and wallpaper show behind the code.
+- **Dashboard** (snacks.nvim) with the LSUDOKO logo, quick actions, recent files, projects and a pixel-art Gengar.
+- **Floating command line and messages** (noice.nvim), with LSP hover and docs in bordered popups.
+- **Bubble statusline** showing mode, git branch and diff, diagnostics, attached language servers and position.
+- **Rainbow brackets, animated indent guides, smooth scrolling** and a floating file name in each window.
+- **13 language servers** through the native `vim.lsp.enable` API, plus one `efm` instance for linting and format-on-save.
+- **fzf-lua** for files, grep, symbols, diagnostics and git; **which-key** to discover the rest.
+- **Run the current file** in a terminal with one key (C, C++, Rust, Go, Java, Python, JS/TS, Lua, Bash).
+- **Free AI completion** with windsurf (Codeium).
+- **Fast:** around 70 ms to the dashboard; most plugins load on an event, command or key.
+
+## Get the look
+
+The blur in the screenshots comes from the terminal, not Neovim. Neovim draws no background, so
+whatever your terminal shows behind the text shows behind the code.
+
+**kitty** (`~/.config/kitty/kitty.conf`):
+
+```conf
+font_family         JetBrainsMono Nerd Font Mono
+font_size           12
+background_opacity  0.55
+dynamic_background_opacity yes
+cursor_trail        1
+```
+
+**Hyprland** (blur behind transparent windows):
+
+```lua
+-- hyprland.lua (Hyprland 0.57+, inside hl.config({ ... }))
+decoration = {
+  rounding = 14,
+  blur = { enabled = true, size = 6, passes = 3, new_optimizations = true, popups = true },
+},
+```
+
+```ini
+# hyprland.conf (older versions)
+decoration {
+  rounding = 12
+  blur {
+    enabled = true
+    size = 8
+    passes = 3
+  }
+}
+```
+
+On macOS, set `background_blur 30` in kitty, or use WezTerm / Ghostty with their opacity and blur
+options. Prefer a solid background? Set `transparent_background = false` in
+`lua/plugins/theme.lua`.
 
 ## Layout
 
@@ -253,45 +328,63 @@ To turn it off:
 
 ## Plugins
 
-<details>
-<summary><b>Editor</b></summary>
+All 44, pinned in `lazy-lock.json`. Each one lives in its own file under `lua/plugins/`.
 
-- [lazy.nvim](https://github.com/folke/lazy.nvim) — plugin manager
-- [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) — file explorer
-- [fzf-lua](https://github.com/ibhagwan/fzf-lua) — fuzzy finder
-- [which-key.nvim](https://github.com/folke/which-key.nvim) — keybinding hints
-- [trouble.nvim](https://github.com/folke/trouble.nvim) — diagnostics list
-- [todo-comments.nvim](https://github.com/folke/todo-comments.nvim) — highlight TODO/FIXME
-- [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim) — persistent toggleable terminals
+| Group | Plugin | What it does |
+| :--- | :--- | :--- |
+| Core | [lazy.nvim](https://github.com/folke/lazy.nvim) | Plugin manager, lockfile-pinned |
+| Core | [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) | Lua helpers other plugins need |
+| Look | [catppuccin](https://github.com/catppuccin/nvim) | Transparent mocha colourscheme |
+| Look | [nightfox.nvim](https://github.com/EdenEast/nightfox.nvim) | Previous duskfox theme, kept for `:colorscheme duskfox` |
+| Look | [snacks.nvim](https://github.com/folke/snacks.nvim) | Dashboard, notifications, indent guides, smooth scroll, input |
+| Look | [noice.nvim](https://github.com/folke/noice.nvim) | Floating command line, search and messages |
+| Look | [nui.nvim](https://github.com/MunifTanjim/nui.nvim) | UI components for noice |
+| Look | [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) | Rounded bubble statusline |
+| Look | [bufferline.nvim](https://github.com/akinsho/bufferline.nvim) | Buffer tabs |
+| Look | [incline.nvim](https://github.com/b0o/incline.nvim) | Floating file name in each window |
+| Look | [rainbow-delimiters.nvim](https://github.com/HiPhish/rainbow-delimiters.nvim) | Rainbow brackets |
+| Look | [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File type icons |
+| Editor | [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua) | File explorer |
+| Editor | [fzf-lua](https://github.com/ibhagwan/fzf-lua) | Fuzzy finder for files, grep, LSP, git |
+| Editor | [which-key.nvim](https://github.com/folke/which-key.nvim) | Pops up available keymaps |
+| Editor | [trouble.nvim](https://github.com/folke/trouble.nvim) | Diagnostics and quickfix list |
+| Editor | [todo-comments.nvim](https://github.com/folke/todo-comments.nvim) | Highlights TODO / FIXME / NOTE |
+| Editor | [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim) | Floating and split terminals |
+| Editor | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git signs, hunks and blame |
+| Editing | [mini.ai](https://github.com/echasnovski/mini.ai) | Better `a` / `i` text objects |
+| Editing | [mini.surround](https://github.com/echasnovski/mini.surround) | Add / change / delete surroundings |
+| Editing | [mini.comment](https://github.com/echasnovski/mini.comment) | `gc` commenting |
+| Editing | [mini.pairs](https://github.com/echasnovski/mini.pairs) | Auto-close brackets and quotes |
+| Editing | [mini.move](https://github.com/echasnovski/mini.move) | Move lines with Alt+hjkl |
+| Editing | [mini.cursorword](https://github.com/echasnovski/mini.cursorword) | Underline the word under the cursor |
+| Editing | [mini.trailspace](https://github.com/echasnovski/mini.trailspace) | Show and trim trailing whitespace |
+| Editing | [mini.bufremove](https://github.com/echasnovski/mini.bufremove) | Close buffers without breaking layout |
+| Syntax | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Parsing, highlighting, folds |
+| Syntax | [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) | Function / class text objects |
+| Syntax | [nvim-treesitter-context](https://github.com/nvim-treesitter/nvim-treesitter-context) | Sticky current function header |
+| LSP | [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | Server defaults for `vim.lsp.config` |
+| LSP | [mason.nvim](https://github.com/mason-org/mason.nvim) | Installs servers, linters, formatters |
+| LSP | [mason-tool-installer.nvim](https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim) | Installs the whole tool list in one go |
+| LSP | [efmls-configs-nvim](https://github.com/creativenull/efmls-configs-nvim) | Linters and formatters through efm |
+| Completion | [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) | Completion engine |
+| Completion | [cmp-nvim-lsp](https://github.com/hrsh7th/cmp-nvim-lsp) | LSP source |
+| Completion | [cmp-nvim-lsp-signature-help](https://github.com/hrsh7th/cmp-nvim-lsp-signature-help) | Function signature hints |
+| Completion | [cmp-buffer](https://github.com/hrsh7th/cmp-buffer) | Words from open buffers |
+| Completion | [cmp-path](https://github.com/hrsh7th/cmp-path) | File paths |
+| Completion | [cmp_luasnip](https://github.com/saadparwaiz1/cmp_luasnip) | Snippet source |
+| Completion | [LuaSnip](https://github.com/L3MON4D3/LuaSnip) | Snippet engine |
+| Completion | [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | Ready-made snippets for many languages |
+| Completion | [lspkind.nvim](https://github.com/onsails/lspkind.nvim) | Icons in the completion menu |
+| AI | [windsurf.nvim](https://github.com/Exafunction/windsurf.nvim) | Free AI code completion (Codeium, needs `:Codeium Auth`) |
 
-</details>
+## Update and uninstall
 
-<details>
-<summary><b>LSP & completion</b></summary>
+```vim
+:Lazy sync            " update plugins, then commit lazy-lock.json if you track it
+:MasonToolsUpdate     " update servers and tools
+```
 
-- [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) — server defaults
-- [mason.nvim](https://github.com/mason-org/mason.nvim) — tool installer
-- [nvim-cmp](https://github.com/hrsh7th/nvim-cmp) — completion engine
-- [LuaSnip](https://github.com/L3MON4D3/LuaSnip) — snippets
-- [windsurf.nvim](https://github.com/Exafunction/windsurf.nvim) — AI completions
-
-</details>
-
-<details>
-<summary><b>Syntax & UI</b></summary>
-
-- [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) — parsing, folds, text objects
-- [catppuccin](https://github.com/catppuccin/nvim) — the `mocha` colourscheme (old `duskfox` still installed)
-- [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) — statusline
-- [bufferline.nvim](https://github.com/akinsho/bufferline.nvim) — buffer tabs
-- [snacks.nvim](https://github.com/folke/snacks.nvim) — dashboard, notifications, indent guides, smooth scroll, input
-- [noice.nvim](https://github.com/folke/noice.nvim) — floating command line and messages
-- [rainbow-delimiters.nvim](https://gitlab.com/HiPhish/rainbow-delimiters.nvim) — rainbow brackets
-- [incline.nvim](https://github.com/b0o/incline.nvim) — floating file name per window
-- [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) — git decorations
-- [mini.nvim](https://github.com/echasnovski/mini.nvim) — text objects, surround, comments, pairs
-
-</details>
+To remove it, delete `~/.config/nvim` and `~/.local/share/nvim`, then move your `.bak` folders back.
 
 ## Notes
 
@@ -310,6 +403,6 @@ the previous look.
 **The dashboard art needs `pokemon-colorscripts`.** Without it the right pane just skips the
 picture.
 
-## Licence
+## License
 
 [MIT](LICENSE)

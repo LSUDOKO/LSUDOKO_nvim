@@ -17,7 +17,8 @@ return {
 			row = 0.35,
 			border = "rounded",
 			preview = {
-				default = "bat",
+				-- bat gives nicer previews; fall back to the built-in previewer when it is missing
+				default = vim.fn.executable("bat") == 1 and "bat" or "builtin",
 				border = "rounded",
 				scrollbar = "float",
 				layout = "flex",
